@@ -1,5 +1,5 @@
 <?php
-// Configuración PDO para XAMPP local (root sin contraseña).
+
 $host = 'localhost';
 $dbname = 'galeria_productos';
 $usuario = 'root';
