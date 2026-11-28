@@ -2,7 +2,6 @@
 require_once __DIR__ . '/conexion.php';
 
 try {
-    // No se trae el contenido del BLOB, sólo se avisa si existe
     $sql = 'SELECT id, nombre, descripcion, imagen,
                    (imagen_blob IS NOT NULL) AS tiene_blob
             FROM productos
@@ -54,10 +53,10 @@ function escapar(?string $v): string
             <?php foreach ($productos as $producto): ?>
                 <article class="tarjeta">
                     <?php if (!empty($producto['imagen'])): ?>
-                        <!-- Alternativa A: ruta guardada en MySQL -->
+    
                         <img src="<?= escapar($producto['imagen']) ?>" alt="<?= escapar($producto['nombre']) ?>">
                     <?php elseif ($producto['tiene_blob']): ?>
-                        <!-- Alternativa B: imagen servida desde la base por ver_imagen.php -->
+                        
                         <img src="ver_imagen.php?id=<?= (int)$producto['id'] ?>" alt="<?= escapar($producto['nombre']) ?>">
                     <?php else: ?>
                         <div class="sin-imagen">Sin imagen</div>
