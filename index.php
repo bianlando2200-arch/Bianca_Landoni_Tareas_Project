@@ -8,7 +8,6 @@ $apellido = '';
 $dni = '';
 $email = '';
 
-// Recepción y validación en el servidor
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = trim($_POST['nombre'] ?? '');
     $apellido = trim($_POST['apellido'] ?? '');
@@ -28,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = 'Ingresá un correo válido.';
     }
 
-    // Inserción con consulta preparada
     if (empty($errores)) {
         try {
             $sql = 'INSERT INTO estudiantes (nombre, apellido, dni, email)
@@ -43,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $mensaje = 'Estudiante registrado correctamente.';
 
-            // Limpiar variables para vaciar el formulario
             $nombre = '';
             $apellido = '';
             $dni = '';
@@ -59,7 +56,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Escapa la salida para evitar XSS
 function escapar(string $valor): string
 {
     return htmlspecialchars($valor, ENT_QUOTES, 'UTF-8');
