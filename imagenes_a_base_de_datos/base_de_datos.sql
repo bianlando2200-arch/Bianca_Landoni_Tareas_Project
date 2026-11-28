@@ -1,0 +1,19 @@
+
+CREATE DATABASE IF NOT EXISTS galeria_productos
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE galeria_productos;
+
+
+CREATE TABLE IF NOT EXISTS productos (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(120) NOT NULL,
+    descripcion TEXT,
+    imagen VARCHAR(255) DEFAULT NULL,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE productos
+    ADD COLUMN imagen_blob LONGBLOB DEFAULT NULL,
+    ADD COLUMN imagen_tipo VARCHAR(50) DEFAULT NULL;
