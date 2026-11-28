@@ -1,5 +1,5 @@
 <?php
-// Sirve una imagen guardada como BLOB: ver_imagen.php?id=3
+
 require_once __DIR__ . '/conexion.php';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -28,7 +28,6 @@ if ($fila === false) {
     exit('Imagen no encontrada.');
 }
 
-// Sólo se aceptan tipos de la lista blanca
 $tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
 if (!in_array($fila['imagen_tipo'], $tiposPermitidos, true)) {
     http_response_code(415);
