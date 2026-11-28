@@ -13,46 +13,37 @@ if ($nombre === '' || mb_strlen($nombre) > 120) {
     exit('El nombre es obligatorio (máximo 120 caracteres)');
 }
 
-// Verificar que llegó sin error
 if (!isset($_FILES['imagen']) || $_FILES['imagen']['error'] !== UPLOAD_ERR_OK) {
     exit('No se recibió imagen');
 }
 
-// Limitar tamaño: máximo 2 MB
 $maximoBytes = 2 * 1024 * 1024;
 if ($_FILES['imagen']['size'] > $maximoBytes) {
     exit('Máximo 2 MB');
 }
 
-// Detectar tipo REAL del archivo
 $finfo = new finfo(FILEINFO_MIME_TYPE);
 $tipoReal = $finfo->file($_FILES['imagen']['tmp_name']);
 
-// Mapa: tipo MIME => extensión segura
 $tiposPermitidos = [
     'image/jpeg' => 'jpg',
     'image/png'  => 'png',
     'image/webp' => 'webp',
 ];
 
-// Rechazar si no está en la lista
 if (!isset($tiposPermitidos[$tipoReal])) {
     exit('Formato no permitido');
 }
 
-// Extensión desde lista controlada
 $extension = $tiposPermitidos[$tipoReal];
 
-// Nombre único e impredecible
 $nombreArchivo = bin2hex(random_bytes(16)) . ".$extension";
 
-// Guardar el archivo en el servidor
 $carpetaDestino = __DIR__ . '/uploads/productos/';
 if (!move_uploaded_file($_FILES['imagen']['tmp_name'], $carpetaDestino . $nombreArchivo)) {
     exit('No se pudo guardar la imagen');
 }
 
-// Registrar la ruta en MySQL con PDO
 $rutaRelativa = 'uploads/productos/' . $nombreArchivo;
 
 try {
